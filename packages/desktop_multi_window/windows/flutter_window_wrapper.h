@@ -46,6 +46,16 @@ class FlutterWindowWrapper {
         ::ShowWindow(hwnd_, SW_SHOW);
       }
       result->Success();
+    } else if (method == "window_show_without_activating") {
+      if (hwnd_) {
+        // WS_EX_NOACTIVATE stops the window from taking activation when it is
+        // clicked or shown, and SW_SHOWNOACTIVATE leaves the currently active
+        // window in place.
+        LONG_PTR ex_style = ::GetWindowLongPtr(hwnd_, GWL_EXSTYLE);
+        ::SetWindowLongPtr(hwnd_, GWL_EXSTYLE, ex_style | WS_EX_NOACTIVATE);
+        ::ShowWindow(hwnd_, SW_SHOWNOACTIVATE);
+      }
+      result->Success();
     } else if (method == "window_hide") {
       if (hwnd_) {
         ::ShowWindow(hwnd_, SW_HIDE);

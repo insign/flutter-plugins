@@ -28,6 +28,8 @@ class FlutterWindow {
 
   void Show();
 
+  void ShowWithoutActivating();
+
   void Hide();
 
   void HandleWindowMethod(const gchar* method,

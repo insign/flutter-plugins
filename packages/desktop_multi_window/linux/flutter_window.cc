@@ -21,6 +21,16 @@ void FlutterWindow::NotifyWindowEvent(const gchar* event, FlValue* data) {
 
 void FlutterWindow::Show() {
   if (window_) {
+    gtk_window_set_accept_focus(GTK_WINDOW(window_), TRUE);
+    gtk_widget_show(GTK_WIDGET(window_));
+  }
+}
+
+void FlutterWindow::ShowWithoutActivating() {
+  if (window_) {
+    // Refusing focus before mapping keeps the compositor from moving keyboard
+    // focus to this window when it appears. Pointer input still works.
+    gtk_window_set_accept_focus(GTK_WINDOW(window_), FALSE);
     gtk_widget_show(GTK_WIDGET(window_));
   }
 }
@@ -38,6 +48,9 @@ void FlutterWindow::HandleWindowMethod(const gchar* method,
 
   if (strcmp(method, "window_show") == 0) {
     Show();
+    response = FL_METHOD_RESPONSE(fl_method_success_response_new(nullptr));
+  } else if (strcmp(method, "window_show_without_activating") == 0) {
+    ShowWithoutActivating();
     response = FL_METHOD_RESPONSE(fl_method_success_response_new(nullptr));
   } else if (strcmp(method, "window_hide") == 0) {
     Hide();

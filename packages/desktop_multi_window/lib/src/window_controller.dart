@@ -82,6 +82,13 @@ class WindowController {
 
   Future<void> show() => _callWindowMethod('window_show', {});
 
+  /// Shows the window without giving it keyboard focus.
+  ///
+  /// Useful for overlay-style windows such as notification bubbles, which must
+  /// become visible without interrupting whatever the user is typing in.
+  Future<void> showWithoutActivating() =>
+      _callWindowMethod('window_show_without_activating', {});
+
   Future<void> hide() => _callWindowMethod('window_hide', {});
 
   @optionalTypeArgs

@@ -103,6 +103,13 @@ class FlutterWindow: NSObject {
             window.setIsVisible(true)
             NSApp.activate(ignoringOtherApps: true)
             result(nil)
+        case "window_show_without_activating":
+            // orderFrontRegardless shows the window above others without
+            // making it key, and the app is not activated, so the frontmost
+            // application keeps its keyboard focus.
+            window.orderFrontRegardless()
+            window.setIsVisible(true)
+            result(nil)
         case "window_hide":
             window.orderOut(nil)
             result(nil)
